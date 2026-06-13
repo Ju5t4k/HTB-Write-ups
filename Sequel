@@ -1,0 +1,56 @@
+##################################
+#            Sequel              #  
+#       Very Easy·Linux          #
+##################################
+
+This is run within HTB Pwnbox
+
+1> During our scan, which port do we find serving MySQL?
+I run nmap -sV <Target IP> to see open ports and determine what service and version is running on them.
+
+Scan Result:
+Nmap scan report for <Target IP>
+Host is up (0.0073s latency).
+Not shown: 999 closed tcp ports (conn-refused)
+PORT     STATE SERVICE VERSION
+3306/tcp open  mysql?
+
+This shows the open port running MySQL: 3306 
+
+2> What community-developed MySQL version is the target running?
+
+As my nmap scan is not showing the version number I have moved to test "Banner" directly using Telnet <Target IP> 3306 
+This returned the version need to answer this question 
+
+3> When using the MySQL command line client, what switch do we need to use in order to specify a login username?
+If this is unknow to the user, -? and a quick search can find the answer.
+
+4> Which username allows us to log into this MariaDB instance without providing a password?
+This is a top level account but not admin 
+
+5> In SQL, what symbol can we use to specify within the query that we want to display everything inside a table?
+Known as a wildcard 
+
+6> In SQL, what symbol do we need to end each query with?
+Other ways to split a sentance other then a "."
+
+7> There are three databases in this MySQL instance that are common across all MySQL instances. What is the name of the fourth that's unique to this host?
+I had a issue on the pwnbox here with the connection to the mysql server 
+mysql -h <Traget IP> -u root
+ERROR 2026 (HY000): TLS/SSL error: SSL is required, but the server does not support it
+after a little searching I got access with :
+mariadb --ssl=0 -h <Traget IP> -u root -p
+
+once in using "show databases;" will give you this answer 
+
+8> What is the command in MySQL to select a database to interact with?
+I want to "use" this database
+
+9> What is the command in MySQL to show the different columns for a given table?
+A Google search for "MySQL table columns" should provide the answer. 
+You want to "DESCRIBE" what in the table 
+
+10> Which table has a column named "flag"?
+Check the tables 
+
+11> 
